@@ -37,3 +37,17 @@ describe("set method", () => {
     expect(hm.capacity).toBe(16);
   })
 })
+
+describe("get method", () => {
+  test("key is not found", () => {
+    hm.set("color", "orange");
+    expect(hm.get("name")).toBeNull();
+  })
+
+  test("returns value by the key", () => {
+    hm.set("name", "orange");
+    hm.set("color", "orange color");
+
+    expect(hm.get("name")).toBe("orange");
+  })
+})

@@ -2,7 +2,7 @@ class HashMap {
   constructor(capacity = 8, loadFactor = 0.75) {
     this.capacity = capacity;
     this.loadFactor = loadFactor;
-    this.bucket = new Array(this.capacity);
+    this.buckets = new Array(this.capacity);
     this.size = 0;
   }
 
@@ -16,23 +16,22 @@ class HashMap {
 
     return hashCode % this.capacity;
   }
-
   
   set(key, value) {
     const hashCode = this.hash(key);
     
-    if (!this.bucket[hashCode]) {
-      this.bucket[hashCode] = [];
+    if (!this.buckets[hashCode]) {
+      this.buckets[hashCode] = [];
     }
     
-    const entry = this.bucket[hashCode].find(entry => entry.key === key);
+    const entry = this.buckets[hashCode].find(entry => entry.key === key);
     
     if (entry) {
       entry.value = value;
       return;
     }
     
-    this.bucket[hashCode].push({ key, value });
+    this.buckets[hashCode].push({ key, value });
     this.size++;
     this.checkResize();
   }
@@ -42,10 +41,10 @@ class HashMap {
   
     if (!resize) return;
   
-    const tempBucket = this.bucket;
+    const tempBucket = this.buckets;
     this.capacity *= 2;
     this.size = 0;
-    this.bucket = new Array(this.capacity);
+    this.buckets = new Array(this.capacity);
   
     tempBucket.forEach(entry => {
       if (entry) {
@@ -54,6 +53,13 @@ class HashMap {
         });
       }
     });
+  }
+
+  get(key) {
+    const hashCode = this.hash(key);
+    const entry = this.buckets[hashCode] && this.buckets[hashCode].find(entry => entry.key == key);
+
+    return (entry) ? entry.value : null;
   }
 }
 
