@@ -65,7 +65,7 @@ describe("has method", () => {
   })
 })
 
-describe.only("remove method", () => {
+describe("remove method", () => {
   test("key not found", () => {
     hm.set("color", "orange");
     expect(hm.remove("name")).toBe(false);
@@ -85,5 +85,22 @@ describe.only("remove method", () => {
     expect(hm.has("color")).toBe(true);
     expect(hm.remove("color")).toBe(true);
     expect(hm.has("color")).toBe(false);
+  })
+})
+
+describe.only("clear method", () => {
+  test("empty hashMap", () => {
+    expect(hm.length()).toBe(0);
+    hm.clear();
+    expect(hm.length()).toBe(0);
+  })
+
+  test("clear all entries", () => {
+    hm.set("name", "orange");
+    hm.set("color", "orange color");
+
+    expect(hm.length()).toBe(2);
+    hm.clear();
+    expect(hm.length()).toBe(0);
   })
 })
