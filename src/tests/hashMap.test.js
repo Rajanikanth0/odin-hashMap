@@ -1,0 +1,39 @@
+import HashMap from "../modules/hashMap.js";
+
+let hm;
+beforeEach(() => {
+  hm = new HashMap();
+})
+
+describe("set method", () => {
+  test("same keys", () => {
+    hm.set("age", 25);
+    hm.set("age", 24);
+  
+    expect(hm.size).toBe(1);
+  })
+
+  test("more than buckets length", () => {
+    // initial buckets length is 8
+    hm.set('apple', 'red')
+    hm.set('banana', 'yellow')
+    hm.set('carrot', 'orange')
+    hm.set('dog', 'brown')
+    hm.set('elephant', 'gray')
+    hm.set('frog', 'green')
+
+    expect(hm.capacity).toBe(8);
+
+    hm.set('grape', 'purple')
+
+    expect(hm.capacity).toBe(16);
+
+    hm.set('hat', 'black')
+    hm.set('ice cream', 'white')
+    hm.set('jacket', 'blue')
+    hm.set('kite', 'pink')
+    hm.set('lion', 'golden')
+
+    expect(hm.capacity).toBe(16);
+  })
+})
