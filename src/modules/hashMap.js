@@ -56,10 +56,19 @@ class HashMap {
   }
 
   get(key) {
-    const hashCode = this.hash(key);
-    const entry = this.buckets[hashCode] && this.buckets[hashCode].find(entry => entry.key == key);
-
+    const entry = this.#findEntry(key);
     return (entry) ? entry.value : null;
+  }
+
+  has(key) {
+    const entry = this.#findEntry(key);
+    return Boolean(entry);
+  }
+
+  #findEntry(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.buckets[hashCode];
+    return (bucket) ? bucket.find(entry => entry.key === key) : null;
   }
 }
 

@@ -51,3 +51,16 @@ describe("get method", () => {
     expect(hm.get("name")).toBe("orange");
   })
 })
+
+describe.only("has method", () => {
+  test("key is not found", () => {
+    hm.set("color", "orange");
+    expect(hm.has("name")).toBe(false);
+  })
+  test("return true for keys in the hashMap", () => {
+    hm.set("name", "orange");
+    hm.set("color", "orange color");
+
+    expect(hm.has("name")).toBe(true);
+  })
+})
