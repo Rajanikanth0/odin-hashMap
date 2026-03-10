@@ -52,7 +52,7 @@ describe("get method", () => {
   })
 })
 
-describe.only("has method", () => {
+describe("has method", () => {
   test("key is not found", () => {
     hm.set("color", "orange");
     expect(hm.has("name")).toBe(false);
@@ -62,5 +62,28 @@ describe.only("has method", () => {
     hm.set("color", "orange color");
 
     expect(hm.has("name")).toBe(true);
+  })
+})
+
+describe.only("remove method", () => {
+  test("key not found", () => {
+    hm.set("color", "orange");
+    expect(hm.remove("name")).toBe(false);
+  })
+  test("removes the given key entry", () => {
+    hm.set("name", "orange");
+    hm.set("color", "orange color");
+
+    expect(hm.has("color")).toBe(true);
+    expect(hm.remove("color")).toBe(true);
+    expect(hm.has("color")).toBe(false);
+  })
+  test("removes only the given collision key entry", () => {
+    hm.set("name", "orange");
+    hm.set("color", "orange color");
+
+    expect(hm.has("color")).toBe(true);
+    expect(hm.remove("color")).toBe(true);
+    expect(hm.has("color")).toBe(false);
   })
 })

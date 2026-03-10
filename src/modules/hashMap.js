@@ -70,6 +70,20 @@ class HashMap {
     const bucket = this.buckets[hashCode];
     return (bucket) ? bucket.find(entry => entry.key === key) : null;
   }
+
+  remove(key) {
+    const hashCode = this.hash(key);
+    const bucket = this.buckets[hashCode];
+
+    if (!bucket) return false;
+
+    const index = bucket.findIndex(entry => entry.key === key);
+    if (index === -1) return false;
+
+    bucket.splice(index, 1);
+    this.size--;
+    return true;
+  }
 }
 
 export default HashMap;
