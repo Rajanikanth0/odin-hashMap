@@ -97,6 +97,14 @@ class HashMap {
   keys() {
     return this.buckets.flat().map(entry => entry.key);
   }
+
+  values() {
+    return this.buckets.flat().map(entry => entry.value);
+  }
+
+  entries() {
+    return this.buckets.flat().map(entry => [entry.key, entry.value]);
+  }
 }
 
 export default HashMap;

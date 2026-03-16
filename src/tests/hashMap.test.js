@@ -116,3 +116,30 @@ describe("keys method", () => {
     expect(hm.keys()).toEqual(['name', 'color']);
   })
 })
+
+describe("keys method", () => {
+  test("empty hashMap", () => {
+    expect(hm.values()).toEqual([]);
+  })
+  test("returns an array of values", () => {
+    hm.set('name', 'apple');
+    hm.set('color', 'blue');
+
+    expect(hm.values()).toEqual(['apple', 'blue']);
+  })
+})
+
+describe("entries method", () => {
+  test("empty hashMap", () => {
+    expect(hm.entries()).toEqual([]);
+  })
+  test("returns an array of key-value pairs", () => {
+    hm.set("name", "apple");
+    hm.set("color", "blue");
+
+    expect(hm.entries()).toEqual([
+      ["name", "apple"],
+      ["color", "blue"]
+    ]);
+  })
+})
