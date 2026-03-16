@@ -88,7 +88,7 @@ describe("remove method", () => {
   })
 })
 
-describe.only("clear method", () => {
+describe("clear method", () => {
   test("empty hashMap", () => {
     expect(hm.length()).toBe(0);
     hm.clear();
@@ -102,5 +102,17 @@ describe.only("clear method", () => {
     expect(hm.length()).toBe(2);
     hm.clear();
     expect(hm.length()).toBe(0);
+  })
+})
+
+describe("keys method", () => {
+  test("empty hashMap", () => {
+    expect(hm.keys()).toEqual([]);
+  })
+  test("returns an array of keys", () => {
+    hm.set('name', 'apple');
+    hm.set('color', 'blue');
+
+    expect(hm.keys()).toEqual(['name', 'color']);
   })
 })

@@ -93,6 +93,10 @@ class HashMap {
     this.buckets = new Array(this.capacity);
     this.size = 0;
   }
+
+  keys() {
+    return this.buckets.flat().map(entry => entry.key);
+  }
 }
 
 export default HashMap;
